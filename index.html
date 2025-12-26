@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sweet Tooth cravings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+  <!-- Font Awesome -->
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dynamic background -->
+  <div id="bg"></div>
+
+  <div class="container">
+    <h1> Come and have your cravings</h1>
+    <p class="subtitle">Fresh . Handmade . Delivered vis whatsapp</p>
+
+    <h3>The host is giving  out your best craving for free for the day...Happy holidays</h3>
+
+    <form id="bookingForm">
+
+      <!-- SERVICES -->
+      <div class="services">
+        <div class="service-card active" data-bg="queencakes">
+          <h3>Queencakes</h3>
+          <p>Fresh & soft cakes</p>
+          <span>From KES 100</span>
+        </div>
+
+        <div class="service-card" data-bg="cookies">
+          <h3>cookies</h3>
+          <p>Sweet & different colors</p>
+          <span>From KES 200</span>
+        </div>
+
+        <div class="service-card" data-bg="pastries">
+          <h3>Pastries</h3>
+          <p>Delicious pastries</p>
+          <span>From KES 300</span>
+        </div>
+        <div class="service-card" data-bg="custom">
+          <h3>Custom Order</h3>
+          <p>Special requests</p>
+          <span>Ask for price</span>
+        </div>
+      </div>
+
+      <input type="hidden" id="service" value="Queencakes" required>
+
+      <div class="quantity-box">
+  <label>Quantity</label>
+  <input type="number" id="quantity" min="1" value="1" required>
+</div>
+<!--Delivery option -->
+<div class="delivery-box">
+  <label>Delivery Method</label>
+  <select id="delivery">
+    <option value="Pickup">Pickup at Shop</option>
+    <option value="Delivery">Home / Office Delivery</option>
+  </select>
+</div>
+
+ <!--delivered yet or not-->
+ <div class="address-box">
+  <label>Delivery Address</label>
+  <input type="text" id="address" placeholder=" Nyali, Near Naivas">
+</div>
+
+
+      <!-- DETAILS -->
+      <div class="grid">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <input type="date" id="date" required>
+        <input type="time" id="time" required>
+      </div>
+
+      <textarea id="notes" placeholder="Any special requests?"></textarea>
+
+      <button type="submit" class="btn">
+        <i class="fa-brands fa-whatsapp fa-xl"></i>
+        <span>Send Booking to WhatsApp</span>
+      </button>
+
+    </form>
+  </div>
+
+  <script>
+    const bg = document.getElementById("bg");
+    const cards = document.querySelectorAll(".service-card");
+    const serviceInput = document.getElementById("service");
+
+    const images = {
+      queencakes: "images/queencakess.avif",
+      cookies: "images/cookies.jpg",
+      pastries: "images/pastries.jpg",
+      Custom: "images/queencakes.jpg",
+    };
+    bg.style.backgroundImage = `url('${images.queencakes}')`;
+    
+     const nameInput = document.getElementById("name");
+const phoneInput = document.getElementById("phone");
+const dateInput = document.getElementById("date");
+const timeInput = document.getElementById("time");
+const notesInput = document.getElementById("notes");
+
+
+    // Hover background
+    cards.forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        bg.style.backgroundImage = `url('${images[card.dataset.bg]}')`;
+      });
+
+      card.addEventListener("click", () => {
+        cards.forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        serviceInput.value = card.querySelector("h3").innerText;
+      });
+    });
+
+
+
+    // WhatsApp submit
+document.getElementById("bookingForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const quantity = document.getElementById("quantity").value;
+  const delivery = document.getElementById("delivery").value;
+  const address = document.getElementById("address").value;
+
+  const message =
+    `Hello 👋 I would like to order from your sweet shop %0A
+Item: ${serviceInput.value}%0A
+Quantity: ${quantity}%0A
+Delivery: ${delivery}%0A
+Address: ${address || "Pickup"}%0A
+Name: ${nameInput.value}%0A
+Phone: ${phoneInput.value}%0A
+Date: ${dateInput.value}%0A
+Time: ${timeInput.value}%0A
+Notes: ${notesInput.value}`;
+
+  const whatsappNumber = "254794918813";
+  window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
+});
+
+  </script>
+
+</body>
+</html>

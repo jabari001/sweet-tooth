@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  body {
+  font-family: "Poppins", sans-serif;
+}
+
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  background: url("images/queencakes.jpg") center / cover no-repeat;
+  transition: background-image 0.5s ease;
+  z-index: -1;
+}
+#bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(255, 240, 245, 0.6),
+    rgba(255, 255, 255, 0.7)
+  );
+}
+
+
+.container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 35px;
+  background: #fffaf3; /* warm cream */
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+}
+
+
+h1 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #9e0f7f;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* SERVICES */
+.service-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 22px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px dashed #ffd6e0;
+}
+
+.service-card:hover {
+  background: #fff0f5;
+  transform: scale(1.05);
+}
+
+.service-card.active {
+  background: #ffe4ec;
+  border-color: #ff8fb1;
+}
+
+
+.service-card span {
+  font-weight: bold;
+  display: block;
+  margin-top: 8px;
+}
+
+/* FORM */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+textarea {
+  margin-top: 15px;
+  resize: none;
+}
+.quantity-box {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quantity-box label {
+  font-weight: 600;
+  color: #444;
+}
+
+.quantity-box input {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+.delivery-box,
+.address-box {
+  margin: 15px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.delivery-box select,
+.address-box input {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn i {
+  line-height: 1;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  background: #1ebe5d;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
